@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Eco Carbon Calc - Manufacturing CO2 Reader",
+  "version": "1.0.0",
+  "description": "Estimates the carbon dioxide emissions of products during manufacturing, displaying dynamic overlay cards that follow your cursor.",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Carbon Calc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="logo-wrapper">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8a7 7 0 0 1-9 10Z"/>
+              <path d="M9 22v-4"/>
+            </svg>
+          </div>
+          <h1 class="logo-text">Eco Carbon<span>Calc</span></h1>
+        </div>
+        
+        <button class="widescreen-btn" id="widescreenBtn" title="Open in Widescreen Tab">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Widescreen View
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main">
+      <section class="calc-panel" id="calc-panel">
+        
+        <!-- Left Column: Inputs & Customizations -->
+        <div class="input-column">
+          <!-- Presets Row -->
+          <div class="preset-section">
+            <p class="section-label">Select Preset Category</p>
+            <div class="preset-grid">
+              <button class="preset-card" id="preset-phone" data-preset="phone">
+                <span class="preset-emoji">📱</span>
+                <span class="preset-name">Phone</span>
+              </button>
+              <button class="preset-card" id="preset-laptop" data-preset="laptop">
+                <span class="preset-emoji">💻</span>
+                <span class="preset-name">Laptop</span>
+              </button>
+              <button class="preset-card" id="preset-tab" data-preset="tab">
+                <span class="preset-emoji">📟</span>
+                <span class="preset-name">Tab</span>
+              </button>
+              <button class="preset-card" id="preset-shoes" data-preset="shoes">
+                <span class="preset-emoji">👞</span>
+                <span class="preset-name">Shoes</span>
+              </button>
+              <button class="preset-card" id="preset-cable" data-preset="cable">
+                <span class="preset-emoji">🔌</span>
+                <span class="preset-name">Cable</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Parameters -->
+          <div class="calc-form">
+            <p class="section-label">Customize Specifications</p>
+            
+            <div class="input-group">
+              <label for="product-name">Product Label</label>
+              <input type="text" id="product-name" placeholder="Enter product name..." value="Custom Item">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="product-weight">Material Weight (kg)</label>
+                <span class="slider-val" id="weight-val">1.0 kg</span>
+              </div>
+              <input type="range" id="product-weight" min="0.1" max="100" step="0.1" value="1.0" class="premium-slider">
+            </div>
+
+            <div class="input-group">
+              <label for="material-type">Primary Material</label>
+              <div class="select-wrapper">
+                <select id="material-type">
+                  <option value="silicon">Electronics/Silicon (~20 kg CO2/kg)</option>
+                  <option value="aluminum">Aluminum (~12 kg CO2/kg)</option>
+                  <option value="plastics" selected>Plastics (PET/ABS) (~3 kg CO2/kg)</option>
+                  <option value="steel">Steel (~2 kg CO2/kg)</option>
+                  <option value="glass">Glass (~1 kg CO2/kg)</option>
+                  <option value="cotton">Cotton / Leather (~8 kg CO2/kg)</option>
+                  <option value="paper">Paper / Cardboard (~0.9 kg CO2/kg)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="manufacturing-energy">Mfg Energy (kWh)</label>
+                <span class="slider-val" id="energy-val">15 kWh</span>
+              </div>
+              <input type="range" id="manufacturing-energy" min="0" max="1000" step="1" value="15" class="premium-slider">
+            </div>
+
+            <div class="input-group">
+              <label for="grid-mix">Manufacturing Electricity Grid</label>
+              <div class="select-wrapper">
+                <select id="grid-mix">
+                  <option value="coal">Coal-Heavy Grid (0.95 kg CO2/kWh)</option>
+                  <option value="gas">Natural Gas Grid (0.45 kg CO2/kWh)</option>
+                  <option value="global" selected>Global Average Grid (0.48 kg CO2/kWh)</option>
+                  <option value="renewable">100% Renewable Grid (0.05 kg CO2/kWh)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Outputs & Live Visuals -->
+        <div class="output-column">
+          <div class="output-section">
+            <p class="section-label">Estimated Carbon Release</p>
+            
+            <div class="result-header">
+              <div class="co2-total-box">
+                <span class="co2-value" id="co2-total">10.2</span>
+                <span class="co2-label">kg CO2e</span>
+              </div>
+              
+              <!-- SVG Donut Chart Breakdown -->
+              <div class="chart-container">
+                <svg viewBox="0 0 100 100" class="donut-chart">
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255,255,255,0.03)" stroke-width="12"></circle>
+                  <circle id="chart-segment-material" cx="50" cy="50" r="40" fill="transparent" stroke="#00F5D4" stroke-width="12" stroke-dasharray="180 251.2" stroke-dashoffset="0"></circle>
+                  <circle id="chart-segment-energy" cx="50" cy="50" r="40" fill="transparent" stroke="#06B6D4" stroke-width="12" stroke-dasharray="71.2 251.2" stroke-dashoffset="-180"></circle>
+                </svg>
+                <div class="chart-legend">
+                  <div class="legend-item"><span class="legend-dot mat"></span>Mat</div>
+                  <div class="legend-item"><span class="legend-dot nrg"></span>Nrg</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equivalencies Grid -->
+            <p class="section-label" style="margin-top: 25px;">Carbon Equivalents</p>
+            <div class="equiv-grid">
+              <div class="equiv-card">
+                <span class="equiv-emoji">🌳</span>
+                <div class="equiv-text-wrapper">
+                  <span class="equiv-val" id="eq-trees">0.46</span>
+                  <span class="equiv-label">Tree-Years</span>
+                </div>
+              </div>
+              <div class="equiv-card">
+                <span class="equiv-emoji">🚗</span>
+                <div class="equiv-text-wrapper">
+                  <span class="equiv-val" id="eq-miles">25.5</span>
+                  <span class="equiv-label">Car Miles</span>
+                </div>
+              </div>
+              <div class="equiv-card">
+                <span class="equiv-emoji">🔌</span>
+                <div class="equiv-text-wrapper">
+                  <span class="equiv-val" id="eq-charges">1,275</span>
+                  <span class="equiv-label">Phone Charges</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
